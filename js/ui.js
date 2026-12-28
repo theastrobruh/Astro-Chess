@@ -1487,12 +1487,12 @@ const UI = (() => {
         const total  = wins + losses + draws;
         const winRate = total > 0 ? Math.round((wins / total) * 100) : 0;
         // ELO milestone thresholds
-        const MILESTONES = [1200, 1400, 1600, 1800, 2000, 2200, 2500];
+        const MILESTONES = [0, 400, 800, 1000, 1200, 1400, 1600, 1800, 2000, 2200, 2500];
         const nextMilestone = MILESTONES.find(m => m > elo) || 2500;
-        const prevMilestone = [...MILESTONES].reverse().find(m => m <= elo) || 1200;
-        const pct = Math.min(100, Math.round(
+        const prevMilestone = [...MILESTONES].reverse().find(m => m <= elo) ?? 0;
+        const pct = Math.max(0, Math.min(100, Math.round(
             ((elo - prevMilestone) / Math.max(1, nextMilestone - prevMilestone)) * 100
-        ));
+        )));
 
         el.innerHTML =
             '<div class="progress-stats-row">' +

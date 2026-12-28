@@ -638,6 +638,12 @@ const Experience = (() => {
                 }
             };
             trigger.addEventListener('click', () => window.setTimeout(sync, 0));
+            if (drop) {
+                new MutationObserver(() => {
+                    const open = !drop.classList.contains('hidden');
+                    trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+                }).observe(drop, { attributes: true, attributeFilter: ['class'] });
+            }
             trigger.addEventListener('keydown', e => {
                 if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown') {
                     e.preventDefault();
@@ -823,8 +829,8 @@ const Experience = (() => {
         const prev = document.getElementById('btn-review-prev');
         const next = document.getElementById('btn-review-next');
         const last = document.getElementById('btn-review-last');
-        const atStart = !inReview || _reviewIndex === 0;
-        const atEnd   = inReview && _reviewIndex >= total - 1;
+        const atStart = total === 0 || (inReview && _reviewIndex <= 0);
+        const atEnd   = total === 0 || !inReview || _reviewIndex >= total - 1;
         if (back) back.disabled = atStart;
         if (prev) prev.disabled = atStart;
         if (next) next.disabled = atEnd;
@@ -1114,6 +1120,7 @@ const Experience = (() => {
         reviewTo,
         stepReview,
         exitReview,
+        updateReviewBar: _updateReviewBar,
         isReviewing: reviewing,
         refreshResumeCard,
     };
@@ -1164,11 +1171,14 @@ window.__astroIsReviewing = function () {
 window.__astroReviewReset = function () {
     if (typeof Experience === 'undefined') return;
     if (Experience.isReviewing()) Experience.exitReview();
+    if (Experience.updateReviewBar) Experience.updateReviewBar();
     Experience.refreshResumeCard();
 };
 
 /** A ply was recorded: keep the transport bar's counter honest. */
 window.__astroReviewGrew = function () {
-    if (typeof Experience !== 'undefined') Experience.refreshResumeCard();
+    if (typeof Experience === 'undefined') return;
+    if (Experience.updateReviewBar) Experience.updateReviewBar();
+    Experience.refreshResumeCard();
 };
 window.__astroStatusPainted = function () { /* reserved */ };

@@ -1109,9 +1109,11 @@ document.getElementById('panel-black').addEventListener('click', () => {
 
     skinBtn.addEventListener('click', () => {
         panel.classList.toggle('hidden');
-        // close board panel if open
+        // close board panel & options menu if open
         const boardPanel = document.getElementById('board-panel-game');
         if (boardPanel) boardPanel.classList.add('hidden');
+        const optionsMenu = document.getElementById('game-options-menu');
+        if (optionsMenu) optionsMenu.classList.add('hidden');
     });
 
     // Close panel when clicking outside

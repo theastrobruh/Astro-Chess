@@ -902,7 +902,7 @@
 
 .tc-fav-dropdown {
     position: absolute;
-    bottom: 100%;
+    top: 100%;
     right: 0;
     background: #1e293b;
     border: 1px solid rgba(255,255,255,0.2);
@@ -910,9 +910,9 @@
     padding: 4px;
     display: flex;
     gap: 4px;
-    margin-bottom: 4px;
+    margin-top: 4px;
     z-index: 30;
-    box-shadow: 0 -4px 10px rgba(0,0,0,0.5);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
 }
 
 .tc-fav-dropdown i {

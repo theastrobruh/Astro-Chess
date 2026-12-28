@@ -158,7 +158,10 @@ const BoardRenderer = (() => {
             for (let c = 0; c < 8; c++) {
                 const { vr, vc } = visual(r, c);
                 const sq = squareEl(r, c);
-                if (sq) sq.className = `square ${(vr + vc) % 2 === 0 ? 'light' : 'dark'}`;
+                if (sq) {
+                    sq.className = `square ${(vr + vc) % 2 === 0 ? 'light' : 'dark'}`;
+                    sq.style.order = vr * 8 + vc;
+                }
             }
         }
     }

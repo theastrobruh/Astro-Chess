@@ -695,7 +695,7 @@
     -webkit-backdrop-filter: blur(12px);
     box-shadow: 0 12px 32px rgba(0,0,0,0.45);
     animation: slideUpFloat 0.22s ease-out forwards;
-    z-index: 100;
+    z-index: 1200;
 }
 
 @keyframes slideUpFloat {
@@ -864,4 +864,15 @@
 }
 @media (max-height: 620px) {
     .info-panel { transform: scale(0.85); margin-top: 0px; margin-bottom: 0px; }
+}
+
+/* Mobile: keep status message & move timeline clear of bottom-left #btn-config-game */
+@media (max-width: 600px) {
+    #status-message {
+        padding-left: 58px;
+        padding-right: 58px;
+    }
+    #move-timeline {
+        padding-left: 54px;
+    }
 }

@@ -237,7 +237,7 @@ const AchievementSystem = (() => {
             category: 'progress',
             icon: '💎',
             name: 'Clase A',
-            desc: 'Alcanza un Elo de 1600 o más. Eres un fénómeno.',
+            desc: 'Alcanza un Elo de 1600 o más. Eres un fenómeno.',
             secret: false,
         },
     ];

@@ -205,7 +205,7 @@
 .piece.piece-img {
     font-size: 0;           /* hide any text / FA fallback */
     color: transparent;
-    padding: 5%;
+    padding: 0;
     box-sizing: border-box;
 
     /* Constrain the <img> element itself when it IS the .piece */
