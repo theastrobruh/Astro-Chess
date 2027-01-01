@@ -667,8 +667,8 @@ const UI = (() => {
             
             profileWidgetEl.innerHTML = `
                 <div class="profile-card">
-                    <div class="profile-avatar" style="background-image: url('${avatarSrc}');">
-                        ${!avatarSrc ? initial : ''}
+                    <div class="profile-avatar">
+                        ${avatarSrc ? `<img src="${avatarSrc}" alt="${_esc(profile.username)}">` : initial}
                     </div>
                     <div class="profile-details">
                         <span class="profile-username">${_esc(profile.username)}</span>
