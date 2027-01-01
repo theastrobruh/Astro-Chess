@@ -876,3 +876,35 @@
         padding-left: 54px;
     }
 }
+
+/* Language toggle inside global audio/settings panel */
+.lang-toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 8px;
+    margin-top: 4px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.78rem;
+    color: var(--text-muted, #cbd5e1);
+}
+.lang-toggle-group {
+    display: flex;
+    gap: 4px;
+}
+.lang-toggle-btn {
+    padding: 3px 9px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.06);
+    color: #cbd5e1;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.lang-toggle-btn.active {
+    background: rgba(251, 191, 36, 0.22);
+    border-color: rgba(251, 191, 36, 0.65);
+    color: #fde68a;
+}

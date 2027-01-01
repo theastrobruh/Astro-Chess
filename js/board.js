@@ -287,17 +287,66 @@ const BoardRenderer = (() => {
         el.dataset.r = r;
         el.dataset.c = c;
 
-        // Delegate clicks on pieces to the underlying square handler
-        el.addEventListener('mousedown', e => {
+        // Unified pointer drag-and-drop + click-to-move
+        el.addEventListener('pointerdown', e => {
+            if (e.button !== 0 && e.pointerType === 'mouse') return;
             e.preventDefault();
-            const sq = squareEl(+el.dataset.r, +el.dataset.c);
+            const fromR = +el.dataset.r;
+            const fromC = +el.dataset.c;
+            const sq = squareEl(fromR, fromC);
             if (sq) _clickCb({ target: sq });
+
+            const startX = e.clientX;
+            const startY = e.clientY;
+            const boardRect = boardEl.getBoundingClientRect();
+            const sqSize = boardRect.width / 8;
+            let dragged = false;
+
+            try { el.setPointerCapture(e.pointerId); } catch (_) {}
+
+            const onMove = ev => {
+                const dx = ev.clientX - startX;
+                const dy = ev.clientY - startY;
+                if (!dragged && Math.hypot(dx, dy) > 5) {
+                    dragged = true;
+                    el.classList.add('dragging');
+                }
+                if (!dragged) return;
+                const xPct = ((ev.clientX - boardRect.left - sqSize / 2) / boardRect.width) * 100;
+                const yPct = ((ev.clientY - boardRect.top  - sqSize / 2) / boardRect.height) * 100;
+                el.style.left = `${xPct}%`;
+                el.style.top  = `${yPct}%`;
+            };
+
+            const onUp = ev => {
+                el.removeEventListener('pointermove', onMove);
+                el.removeEventListener('pointerup', onUp);
+                el.removeEventListener('pointercancel', onUp);
+                try { el.releasePointerCapture(e.pointerId); } catch (_) {}
+                el.classList.remove('dragging');
+
+                if (dragged) {
+                    const vc = Math.floor((ev.clientX - boardRect.left) / sqSize);
+                    const vr = Math.floor((ev.clientY - boardRect.top)  / sqSize);
+                    if (vc >= 0 && vc < 8 && vr >= 0 && vr < 8) {
+                        const toR = _flipped ? 7 - vr : vr;
+                        const toC = _flipped ? 7 - vc : vc;
+                        if (toR !== fromR || toC !== fromC) {
+                            const dropSq = squareEl(toR, toC);
+                            if (dropSq) _clickCb({ target: dropSq });
+                        }
+                    }
+                    // Snap back if piece wasn't moved by game logic
+                    if (el.parentNode && +el.dataset.r === fromR && +el.dataset.c === fromC) {
+                        _setPosition(el, fromR, fromC);
+                    }
+                }
+            };
+
+            el.addEventListener('pointermove', onMove);
+            el.addEventListener('pointerup', onUp);
+            el.addEventListener('pointercancel', onUp);
         });
-        el.addEventListener('touchstart', e => {
-            e.preventDefault();
-            const sq = squareEl(+el.dataset.r, +el.dataset.c);
-            if (sq) _clickCb({ target: sq });
-        }, { passive: false });
 
         piecesEl.appendChild(el);
         _pieces[`${r}-${c}`] = el;

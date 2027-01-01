@@ -343,3 +343,15 @@
     animation: pieceDropIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) backwards;
     animation-delay: var(--piece-delay, 0ms);
 }
+
+/* Drag-and-drop active piece state (Duolingo-style lift) */
+.piece {
+    touch-action: none;
+}
+.piece.dragging {
+    transition: transform 0.12s cubic-bezier(0.2, 0.9, 0.3, 1.2), filter 0.12s ease !important;
+    z-index: 50 !important;
+    transform: scale(1.22) translateY(-6px);
+    filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.6));
+    cursor: grabbing;
+}

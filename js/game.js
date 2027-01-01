@@ -1154,13 +1154,23 @@ document.getElementById('panel-black').addEventListener('click', () => {
     const controls = boardBtn.closest('.controls');
     if (controls) controls.insertAdjacentElement('afterend', panel);
 
-    // Build the themes manually since UI.js is hardcoded to home IDs
-    const themes = [
-        { id: 'classic', name: 'Classic Green', color: '#476a44' },
-        { id: 'neon',    name: 'Neon Purple',   color: '#702963' },
-        { id: 'ocean',   name: 'Ocean Blue',    color: '#191970' },
-        { id: 'ruby',    name: 'Ruby Red',      color: '#8B0000' }
+    // Unified 8 themes matching the lobby's Cosmic Royal + classic order
+    const THEME_LIST = [
+        { id: 'royal',   name: 'Royal Indigo' },
+        { id: 'emerald', name: 'Emerald Court' },
+        { id: 'bronze',  name: 'Bronze Dynasty' },
+        { id: 'crimson', name: 'Crimson Realm' },
+        { id: 'classic', name: 'Classic Green' },
+        { id: 'neon',    name: 'Neon Purple' },
+        { id: 'ocean',   name: 'Ocean Blue' },
+        { id: 'ruby',    name: 'Ruby Red' },
     ];
+    const allThemes = (typeof BoardRenderer.getThemes === 'function')
+        ? BoardRenderer.getThemes() : {};
+    const themes = THEME_LIST.map(t => {
+        const rgb = (allThemes[t.id] || {}).dark || '40, 40, 40';
+        return { ...t, color: `rgb(${rgb})` };
+    });
     
     const themeMenu = document.getElementById('game-board-theme-menu');
     const opacitySlider = document.getElementById('game-board-opacity-slider');
